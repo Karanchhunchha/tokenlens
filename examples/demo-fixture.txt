@@ -1,0 +1,40 @@
+TokenLens context audit — examples/fixture-project
+Token counting: tiktoken-cl100k_base
+
+FILE                        KIND             TOKENS
+CLAUDE.md                   claude-md            81
+AGENTS.md                   agents-md            81
+.mcp.json                   mcp-config           43
+skills/demo-skill/SKILL.md  skill                17
+.cursor/rules/style.mdc     cursor-rule           9
+.cursorrules                cursorrules           4
+
+Context tax: ~235 tokens loaded into EVERY session (6 files)
+MCP servers configured: 2
+  .mcp.json: 2 — context7, playwright
+
+Top findings:
+  [medium] Duplicated instruction files: CLAUDE.md, AGENTS.md
+  [info] 2 MCP server(s) configured
+
+TokenLens usage — claude logs at examples/fixture-logs
+Files read: 1 · lines skipped: 1
+Messages with usage: 2
+  input:                     300
+  output:                    130
+  cache creation:             10
+  cache read:              3,000
+  TOTAL:                   3,440
+
+By project:
+  -home-user-proj-a                               3,440 tokens (2 msgs)
+
+By model:
+  claude-sonnet-4-5                               3,440 tokens (2 msgs)
+
+By day:
+  2026-11-30                                      1,160 tokens (1 msgs)
+  2026-12-01                                      2,280 tokens (1 msgs)
+Report written: examples/report-fixture.html
+Context tax: ~235 tokens/session across 6 files · 2 MCP server(s)
+Usage: no local Claude Code logs found — report covers context audit only

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenLens report — examples/fixture-project</title><style>
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:19px;margin:32px 0 10px;color:#9fd0ff}
+.sub{color:#9aa3b2;margin:0 0 24px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:#171b23;border:1px solid #262c38;border-radius:10px;padding:14px 18px;min-width:150px}
+.card .n{font-size:24px;font-weight:700}.card .l{color:#9aa3b2;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;background:#171b23;border:1px solid #262c38;border-radius:10px;overflow:hidden}
+th,td{padding:8px 12px;text-align:left;font-size:14px;border-bottom:1px solid #232833}
+th{color:#9aa3b2;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.finding{background:#171b23;border:1px solid #262c38;border-left:4px solid #5b6b82;border-radius:8px;padding:12px 16px;margin:10px 0}
+.finding.high{border-left-color:#ff6b6b}.finding.medium{border-left-color:#ffb84d}
+.finding .t{font-weight:600}.finding p{margin:6px 0 0;color:#c6ccd8}
+footer{margin-top:40px;color:#69707d;font-size:13px}
+code{background:#232833;padding:1px 5px;border-radius:4px}
+</style></head>
+<body><main>
+<h1>TokenLens — token &amp; context waste report</h1>
+<p class="sub">Root: <code>examples/fixture-project</code> · generated 2026-12-01 18:29 UTC · generated locally, nothing uploaded</p>
+<div class="cards">
+  <div class="card"><div class="n">235</div><div class="l">context tax / session (tokens)</div></div>
+  <div class="card"><div class="n">6</div><div class="l">context files</div></div>
+  <div class="card"><div class="n">2</div><div class="l">MCP servers configured</div></div>
+</div>
+<h2>Always-loaded context files</h2>
+<table><tr><th>File</th><th>Kind</th><th class="num">Tokens</th><th class="num">Chars</th></tr>
+<tr><td>CLAUDE.md</td><td>claude-md</td><td class='num'>81</td><td class='num'>360</td></tr>
+<tr><td>AGENTS.md</td><td>agents-md</td><td class='num'>81</td><td class='num'>360</td></tr>
+<tr><td>.mcp.json</td><td>mcp-config</td><td class='num'>43</td><td class='num'>122</td></tr>
+<tr><td>skills/demo-skill/SKILL.md</td><td>skill</td><td class='num'>17</td><td class='num'>62</td></tr>
+<tr><td>.cursor/rules/style.mdc</td><td>cursor-rule</td><td class='num'>9</td><td class='num'>37</td></tr>
+<tr><td>.cursorrules</td><td>cursorrules</td><td class='num'>4</td><td class='num'>20</td></tr></table>
+<p class="sub">Token counts: tiktoken-cl100k_base. tiktoken counts use the cl100k_base encoding as a
+reproducible proxy — not any vendor's exact tokenizer. Estimates are labelled as estimates.</p>
+
+<h2>Session-log usage (Claude Code)</h2>
+<div class="cards">
+  <div class="card"><div class="n">2</div><div class="l">messages w/ usage</div></div>
+  <div class="card"><div class="n">3,440</div><div class="l">total tokens (all types)</div></div>
+  <div class="card"><div class="n">300</div><div class="l">input tokens</div></div>
+  <div class="card"><div class="n">130</div><div class="l">output tokens</div></div>
+  <div class="card"><div class="n">3,000</div><div class="l">cache-read tokens</div></div>
+</div>
+<table><tr><th>Project</th><th class="num">Messages</th><th class="num">Total tokens</th></tr>
+<tr><td>-home-user-proj-a</td><td class='num'>2</td><td class='num'>3,440</td></tr></table>
+<h2>Findings &amp; savings suggestions</h2>
+<div class='finding medium'><span class='t'>Duplicated instruction files: CLAUDE.md, AGENTS.md</span><p>2 files carry byte-identical content (81 tokens). Tools that load more than one of them pay for the same text twice; keeping one canonical copy saves up to ~81 tokens per session.</p></div>
+<div class='finding info'><span class='t'>2 MCP server(s) configured</span><p>Servers: context7, playwright. Each configured MCP server typically adds its tool schemas to the session context; TokenLens counts configured servers but does not measure per-server schema tokens in Phase 1.</p></div>
+<footer>TokenLens · Local-only audit — your files and logs never leave this machine.
+Savings figures are measured file sizes ("up to ~X tokens per session"), never invented percentages.</footer>
+</main></body></html>

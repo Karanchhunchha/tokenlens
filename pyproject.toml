@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenlens"
+version = "0.1.0"
+description = "Cross-agent token & context auditor — see where your AI coding-agent tokens are wasted. Local-only, no API key."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Karan Chhunchha" }]
+requires-python = ">=3.10"
+keywords = ["claude-code", "codex", "cursor", "mcp", "tokens", "llm", "context", "audit"]
+dependencies = ["tiktoken>=0.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+mcp = ["mcp>=1.2"]
+
+[project.scripts]
+tokenlens = "tokenlens.cli:main"
+tokenlens-mcp = "tokenlens.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/Karanchhunchha/tokenlens"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
